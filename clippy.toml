@@ -1,0 +1,4 @@
+# clippy.toml
+
+# Allow more arguments in functions before warning
+too-many-arguments-threshold = 8

@@ -1,0 +1,53 @@
+[package]
+name = "casefile-parser-rust"
+version = "0.1.0"
+edition = "2021"
+description = "高性能文档格式转换工具，支持 PDF/DOCX/XLSX/PPTX/HTML/CSV/TXT 转 Markdown"
+authors = ["CaseFile Team"]
+license = "MIT"
+
+[[bin]]
+name = "casefile-parser-rust"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4", features = ["derive"] }
+# Async runtime
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "sync"] }
+# Error handling
+anyhow = "1"
+thiserror = "2"
+# PDF
+pdf-extract = "0.10"
+lopdf = "0.34"
+# DOCX (parse OOXML directly, docx-rs is write-only)
+zip = "2"
+quick-xml = "0.37"
+# XLSX/XLS
+calamine = "0.26"
+# HTML
+html2md = "0.2"
+# CSV
+csv = "1"
+# TXT encoding detection
+chardetng = "0.1"
+encoding_rs = "0.8"
+# Image support
+image = "0.25"
+# HTTP client for LLM (ureq 是纯同步客户端，兼容 tokio 环境)
+ureq = { version = "3", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Environment file
+dotenvy = "0.15"
+base64 = "0.22"
+# Concurrency
+tokio-util = "0.7"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
